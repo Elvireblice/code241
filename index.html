@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code241 – Cartes gaming</title>
+<meta name="description" content="Code241 : cartes Free Fire, Google Play, PSN et Xbox au Gabon. Commande sur WhatsApp, paiement Airtel Money ou Moov Money, code livré en quelques minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly local shop, quick and trustworthy, a bit of gamer energy
+   IDEA: a prepaid gift card with its scratch-off code, the thing you actually receive
+   PICTURE: a fan of stylised cards, the front one scratched to reveal a code ending in 241
+   COLOUR and TYPE: Gabon blue as dominant, flag yellow accent, flag green support; Chakra Petch titles, Inter body
+   LAYOUT: sticky nav, hero poster band, filterable catalogue grid, 3 steps, payment, FAQ, contact, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1730);--ink:light-dark(#0d1530,#eef2ff);--mute:light-dark(#4a5578,#a9b4d6);
+--card:light-dark(#f3f6fd,#13224a);--line:light-dark(#dde3f3,#22346a);
+--blue:#1a46c4;--deep:#0c1f5c;--yel:#fcd116;--grn:#00a05e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand b{color:var(--yel)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;opacity:.9;padding:10px 0}
+.links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wa{background:#25d366;color:#06301a}
+.wa:hover{background:#3be07a}
+.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+/* hero */
+.hero{background:radial-gradient(circle at 80% 30%,#2b5ce8 0,var(--blue) 40%,var(--deep) 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero h1 span{color:var(--yel)}
+.hero p{font-size:18px;color:#dbe4ff;max-width:46ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:#cfdaff;padding:0;list-style:none}
+.trust li::before{content:"✓ ";color:var(--yel);font-weight:700}
+.fig{position:relative;aspect-ratio:1.25;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+/* catalogue */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.face{height:118px;position:relative;color:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.face .n{font:700 18px "Chakra Petch",sans-serif}
+.face .v{font:700 34px/1 "Chakra Petch",sans-serif}
+.face::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{font-size:14px;color:var(--mute)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+.price{font:700 22px "Chakra Petch",sans-serif;white-space:nowrap}
+.prod .btn{padding:0 14px;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+/* steps */
+.alt{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px;counter-reset:s}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step .k{width:48px;height:48px;border-radius:14px;background:var(--yel);color:var(--deep);display:grid;place-items:center;font:700 24px "Chakra Petch",sans-serif;margin-bottom:14px}
+.step p{color:var(--mute);margin:8px 0 0}
+/* pay */
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.chips{display:flex;gap:14px;flex-wrap:wrap}
+.chip{flex:1 1 160px;border-radius:16px;padding:20px;color:#fff;font:700 20px "Chakra Petch",sans-serif;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.chip small{font:500 14px Inter,sans-serif;opacity:.9}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mute);max-width:70ch}
+.faq{max-width:820px}
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#cfdaff}
+.info{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:16px}
+.info b{color:var(--yel);font-weight:600;display:inline-block;min-width:7.5em}
+footer{background:#07112f;color:#9fb0de;font-size:14px}
+footer .wrap{padding:26px max(5vw,16px);display:flex;gap:12px 26px;flex-wrap:wrap;justify-content:space-between}
+footer details{border:0;padding:0;max-width:100%}
+footer summary{color:#fff;font-weight:500;padding:0;min-height:0}
+footer details p{color:#9fb0de;font-size:14px;margin-top:8px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:860px){.hero .wrap,.pay,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.hero .fig{max-width:420px;margin:0 auto}.hero .wrap{gap:18px}.fab{left:16px;right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top" aria-label="Code241, accueil">Code<b>241</b></a>
+  <div class="links"><a href="#catalogue">Catalogue</a><a href="#comment">Comment ça marche</a><a href="#paiement">Paiement</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Tes cartes gaming,<br><span>livrées en minutes</span> au Gabon</h1>
+    <p>Diamants Free Fire, cartes Google Play, PlayStation et Xbox. Tu commandes sur WhatsApp, tu paies par Airtel Money ou Moov Money, et tu reçois ton code directement.</p>
+    <div class="cta">
+      <a class="btn wa" data-wa="Bonjour Code241, je voudrais commander une carte." href="#">Commander sur WhatsApp</a>
+      <a class="btn ghost" href="#catalogue">Voir les prix</a>
+    </div>
+    <ul class="trust"><li>Codes officiels</li><li>Paiement mobile money</li><li>Support sur WhatsApp</li></ul>
+  </div>
+  <div class="fig float" aria-hidden="true">
+    <svg viewBox="0 0 500 400">
+      <defs>
+        <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34a853"/><stop offset="1" stop-color="#0b7a3b"/></linearGradient>
+        <linearGradient id="ps" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6cf5"/><stop offset="1" stop-color="#0a2c8c"/></linearGradient>
+        <linearGradient id="xb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb24a"/><stop offset="1" stop-color="#0d5c22"/></linearGradient>
+        <linearGradient id="ff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb11a"/><stop offset="1" stop-color="#e0480f"/></linearGradient>
+        <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020a2a" flood-opacity=".45"/></filter>
+        <g id="c"><rect width="250" height="158" rx="16"/><rect width="250" height="158" rx="16" fill="url(#sh)"/></g>
+      </defs>
+      <ellipse cx="250" cy="360" rx="190" ry="18" fill="#020a2a" opacity=".35"/>
+      <g filter="url(#ds)">
+        <g transform="translate(60 70) rotate(-18)"><use href="#c" fill="url(#xb)"/><text x="20" y="40" fill="#fff" font-family="Chakra Petch" font-weight="700" font-size="22">XBOX</text><circle cx="215" cy="125" r="18" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"/></g>
+        <g transform="translate(110 50) rotate(-7)"><use href="#c" fill="url(#gp)"/><text x="20" y="40" fill="#fff" font-family="Chakra Petch" font-weight="700" font-size="22">GOOGLE PLAY</text><path d="M200 105l30 18-30 18z" fill="#fff" opacity=".7"/></g>
+        <g transform="translate(170 50) rotate(5)"><use href="#c" fill="url(#ps)"/><text x="20" y="40" fill="#fff" font-family="Chakra Petch" font-weight="700" font-size="22">PLAYSTATION</text><g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"><circle cx="190" cy="125" r="10"/><path d="M215 115l16 18M231 115l-16 18"/></g></g>
+        <g transform="translate(200 150) rotate(13)">
+          <use href="#c" fill="url(#ff)"/>
+          <text x="20" y="40" fill="#fff" font-family="Chakra Petch" font-weight="700" font-size="22">FREE FIRE</text>
+          <path d="M210 22l14 14-14 14-14-14z" fill="#fff" opacity=".85"/>
+          <rect x="20" y="82" width="210" height="46" rx="10" fill="#0c1f5c"/>
+          <path d="M150 82h70a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-52c8-6 14-16 4-24s-30-10-22-22z" fill="#c9ced9"/>
+          <text x="32" y="112" fill="#fcd116" font-family="Chakra Petch" font-weight="700" font-size="19" letter-spacing="1">X7K2-9QPA-241</text>
+        </g>
+      </g>
+      <g fill="#fcd116"><path d="M440 60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M60 300l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" opacity=".8"/></g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="catalogue"><div class="wrap">
+  <h2>Catalogue</h2>
+  <p class="lead">Cartes région France, compatibles avec la plupart des comptes utilisés au Gabon. Choisis ta carte, clique sur « Commander » et on s'occupe du reste sur WhatsApp.</p>
+  <div class="filters" role="group" aria-label="Filtrer par marque" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Prix en FCFA, susceptibles de varier selon le stock. Le prix exact t'est confirmé sur WhatsApp avant paiement.</p>
+</div></section>
+
+<section class="band alt" id="comment"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <p class="lead">Trois étapes, pas de carte bancaire, pas de compte à créer.</p>
+  <div class="steps">
+    <div class="step"><div class="k">1</div><h3>Tu choisis ta carte</h3><p>Dans le catalogue, clique sur « Commander ». WhatsApp s'ouvre avec ta commande déjà écrite.</p></div>
+    <div class="step"><div class="k">2</div><h3>Tu paies par mobile money</h3><p>On te confirme le prix et le numéro. Tu envoies le montant par Airtel Money ou Moov Money, puis la capture du reçu.</p></div>
+    <div class="step"><div class="k">3</div><h3>Tu reçois ton code</h3><p>Dès réception du paiement, on t'envoie ton code sur WhatsApp, avec les explications pour l'activer.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="paiement"><div class="wrap pay">
+  <div>
+    <h2>Paiement simple et local</h2>
+    <p class="lead">Tu paies en francs CFA avec ton téléphone. Aucune carte bancaire n'est nécessaire. Garde toujours ta capture de reçu : c'est ta preuve de paiement.</p>
+  </div>
+  <div class="chips">
+    <div class="chip" style="background:#e4002b">Airtel Money<small>Paiement en FCFA</small></div>
+    <div class="chip" style="background:#0063b1">Moov Money<small>Paiement en FCFA</small></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Combien de temps pour recevoir mon code ?</summary><p>En général quelques minutes après la réception du paiement, aux heures d'ouverture. Si c'est plus long, on te prévient sur WhatsApp.</p></details>
+  <details><summary>Pourquoi des cartes « région France » ?</summary><p>La plupart des comptes Google, PlayStation et Xbox créés au Gabon sont réglés sur la France. Une carte d'une autre région ne fonctionnerait pas sur ces comptes. Si ton compte est sur une autre région, dis-le nous avant de commander.</p></details>
+  <details><summary>Comment recharger des diamants Free Fire ?</summary><p>Envoie-nous ton ID joueur Free Fire avec ta commande. On t'explique ensuite comment utiliser ton code ou on fait la recharge pour toi.</p></details>
+  <details><summary>Puis-je être remboursé ?</summary><p>Un code envoyé et non utilisé qui ne fonctionne pas est remplacé ou remboursé. Un code déjà utilisé ne peut pas être remboursé, comme pour toutes les cartes prépayées.</p></details>
+  <details><summary>Je ne trouve pas la carte que je veux</summary><p>Écris-nous sur WhatsApp : on peut souvent trouver d'autres montants ou d'autres cartes (Steam, Netflix, etc.) sur demande.</p></details>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Une question ? Écris-nous</h2>
+    <p>On répond sur WhatsApp, tous les jours. Envoie le nom de la carte, le montant et ton ID de jeu si besoin.</p>
+    <a class="btn wa" data-wa="Bonjour Code241, j'ai une question." href="#">Discuter sur WhatsApp</a>
+  </div>
+  <ul class="info">
+    <li><b>WhatsApp</b><span id="waTxt">à venir</span></li>
+    <li><b>Ville</b>Libreville, Gabon</li>
+    <li><b>Horaires</b>Tous les jours, 8 h à 21 h</li>
+    <li><b>Paiement</b>Airtel Money, Moov Money</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> Code241, Libreville. Code241 est un revendeur indépendant, non affilié à Garena, Google, Sony ou Microsoft. Les marques citées appartiennent à leurs propriétaires.</span>
+  <details><summary>Conditions de vente</summary><p>Les prix sont en FCFA et confirmés avant paiement. La commande est validée à réception du paiement mobile money. Les codes sont livrés par WhatsApp. Un code défectueux non utilisé est remplacé ou remboursé ; un code utilisé ne l'est pas. Les données transmises (numéro, ID de jeu) servent uniquement à traiter la commande.</p></details>
+</div></footer>
+
+<a class="btn wa fab" data-wa="Bonjour Code241, je voudrais commander une carte." href="#">WhatsApp</a>
+
+<script>
+{
+// Numéro WhatsApp au format international sans + ni espaces, ex. "24177123456". Vide = WhatsApp demande à qui envoyer.
+const WA = "";
+const brands = {
+  ff:{n:"Free Fire",bg:"linear-gradient(135deg,#ffb11a,#e0480f)"},
+  gp:{n:"Google Play",bg:"linear-gradient(135deg,#34a853,#0b7a3b)"},
+  ps:{n:"PlayStation",bg:"linear-gradient(135deg,#2f6cf5,#0a2c8c)"},
+  xb:{n:"Xbox",bg:"linear-gradient(135deg,#2fb24a,#0d5c22)"}
+};
+const items = [
+  ["ff","110 diamants","Recharge Free Fire",1000],
+  ["ff","341 diamants","Recharge Free Fire",3000],
+  ["ff","572 diamants","Recharge Free Fire",5000],
+  ["ff","1 166 diamants","Recharge Free Fire",10000],
+  ["gp","10 €","Carte Google Play, région France",7500],
+  ["gp","15 €","Carte Google Play, région France",11500],
+  ["gp","25 €","Carte Google Play, région France",18500],
+  ["gp","50 €","Carte Google Play, région France",37000],
+  ["ps","10 €","Carte PSN, région France",7500],
+  ["ps","20 €","Carte PSN, région France",15000],
+  ["ps","50 €","Carte PSN, région France",37000],
+  ["xb","10 €","Carte Xbox, région France",7500],
+  ["xb","25 €","Carte Xbox, région France",18500],
+  ["xb","50 €","Carte Xbox, région France",37000]
+];
+const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g," ") + " FCFA";
+const link = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+const grid = document.getElementById("grid"), fil = document.getElementById("filters");
+let cur = "all";
+const render = () => {
+  grid.innerHTML = items.filter(i => cur === "all" || i[0] === cur).map(([b,v,d,p]) => {
+    const msg = `Bonjour Code241, je voudrais commander : ${brands[b].n} ${v} (${fmt(p)}).`;
+    return `<article class="prod"><div class="face" style="background:${brands[b].bg}"><span class="n">${brands[b].n}</span><span class="v">${v}</span></div>
+    <div class="body"><span class="meta">${d}</span><div class="row"><span class="price">${fmt(p)}</span>
+    <a class="btn wa" href="${link(msg)}" target="_blank" rel="noopener">Commander</a></div></div></article>`;
+  }).join("");
+};
+const tabs = [["all","Tout"],...Object.entries(brands).map(([k,v]) => [k,v.n])];
+fil.innerHTML = tabs.map(([k,n]) => `<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${n}</button>`).join("");
+fil.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cur = b.dataset.k;
+  fil.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = link(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+if (WA) document.getElementById("waTxt").textContent = "+" + WA.slice(0,3) + " " + WA.slice(3).replace(/(\d{2})(?=\d)/g,"$1 ");
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+}
+</script>
+</body>
+</html>
