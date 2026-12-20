@@ -17,8 +17,34 @@ const handle = creerBot({ config, store });
 const log = pino({ level: "error" });
 const chiffres = s => String(s || "").replace(/\D/g, "");
 const heure = () => new Date().toLocaleString("fr-FR");
+// Mode d'appairage : « node bot.js qr » pour un QR code (image), sinon code à 8 caractères.
+const MODE_QR = process.argv.includes("qr") || config.appairage === "qr";
+const QR_PNG = process.env.QR_PNG || "/sdcard/Download/qr.png";
+const ecrireQR = async qr => {
+  const QRCode = (await import("qrcode")).default;
+  await QRCode.toFile(QR_PNG, qr, { width: 700, margin: 4 });
+  console.log(`[${heure()}] 📷 Nouveau QR code enregistré dans ${QR_PNG} (il change toutes les 20 s environ).`);
+};
+
+// Pause imposée par WhatsApp (trop de codes demandés) : on la garde dans un fichier
+// pour que même une relance de start.sh ne redemande pas de code trop tôt.
+const fPause = path.join(dir, "data", "pause-appairage.json");
+const lirePause = () => { try { return JSON.parse(fs.readFileSync(fPause, "utf8")); } catch { return { jusqua: 0, fois: 0 }; } };
+const poserPause = minutes => {
+  const p = lirePause(), jusqua = Date.now() + minutes * 60000;
+  fs.writeFileSync(fPause, JSON.stringify({ jusqua, fois: p.fois + 1 }));
+  return new Date(jusqua).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+};
+let codesCeLancement = 0;
 
 async function demarrer() {
+  const p = lirePause();
+  if (!MODE_QR && Date.now() < p.jusqua) {
+    const h = new Date(p.jusqua).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    console.log(`[${heure()}] ⏳ WhatsApp bloque les codes pour l'instant. Le bot attend tout seul jusqu'à ${h}, puis demandera UN nouveau code. Laisse tourner.`);
+    setTimeout(demarrer, p.jusqua - Date.now() + 1000);
+    return;
+  }
   const { state, saveCreds } = await useMultiFileAuthState(path.join(dir, "data", "session"));
   const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
   const sock = makeWASocket({ auth: state, version, logger: log, markOnlineOnConnect: false });
@@ -29,23 +55,43 @@ async function demarrer() {
   const num = chiffres(config.numeroBot);
   // « account » n'existe qu'une fois l'appairage réussi (Baileys 7 ne remplit pas « registered »).
   const appaire = () => Boolean(sock.authState.creds.account);
-  if (!appaire() && num.length < 8) {
+  if (!MODE_QR && !appaire() && num.length < 8) {
     console.error("❗ Mets le numéro du bot dans config.json (numeroBot)."); process.exit(1);
   }
   let codeDemande = false;
 
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
-    if (qr && !codeDemande && !appaire()) {
+    if (qr && MODE_QR && !appaire()) {
+      try { await ecrireQR(qr); } catch (e) { console.error("Impossible d'écrire le QR :", e.message, "(as-tu tapé termux-setup-storage et npm install qrcode ?)"); }
+    }
+    if (qr && !MODE_QR && !codeDemande && !appaire()) {
       codeDemande = true;
+      if (++codesCeLancement > 3) {
+        // 3 codes non utilisés d'affilée : on souffle 15 min pour ne pas se faire bloquer.
+        codesCeLancement = 0;
+        const h = poserPause(15);
+        console.log(`[${heure()}] ⏸️ 3 codes non utilisés. Pause jusqu'à ${h} pour éviter un blocage WhatsApp.`);
+        sock.end(undefined);
+        return;
+      }
       try {
         const code = await sock.requestPairingCode(num);
         console.log(`\n==============================\n[${heure()}] 🔑 NOUVEAU code d'appairage : ${code}\n` +
           `Sur le WhatsApp du numéro ${num} : ⋮ > Appareils connectés > Connecter un appareil >\n` +
           `« Connecter avec un numéro de téléphone à la place », et tape CE code tout de suite (il expire en 1 à 2 min).\n` +
           `Les anciens codes ne marchent plus.\n==============================\n`);
-      } catch (e) { console.error("Impossible d'obtenir le code d'appairage :", e.message); }
+      } catch (e) {
+        console.error(`[${heure()}] Impossible d'obtenir le code d'appairage : ${e.message}`);
+        if (/rate-overlimit|429/i.test(String(e.message) + (e?.output?.statusCode || ""))) {
+          // Blocage WhatsApp : 1 h la première fois, puis 3 h, puis 6 h.
+          const h = poserPause([60, 180, 360][Math.min(lirePause().fois, 2)]);
+          console.log(`[${heure()}] ⛔ WhatsApp a reçu trop de demandes de code. Ne touche à rien :\n` +
+            `le bot attend jusqu'à ${h} puis redemande UN seul code. Garde WhatsApp Business ouvert à ce moment-là.`);
+          sock.end(undefined);
+        }
+      }
     }
-    if (connection === "open") { codeDemande = true; console.log(`[${heure()}] ✅ Bot ${config.nomBoutique} connecté à WhatsApp.`); }
+    if (connection === "open") { codeDemande = true; codesCeLancement = 0; fs.rmSync(fPause, { force: true }); if (MODE_QR) fs.rmSync(QR_PNG, { force: true }); console.log(`[${heure()}] ✅ Bot ${config.nomBoutique} connecté à WhatsApp.`); }
     if (connection === "close") {
       const code = lastDisconnect?.error?.output?.statusCode;
       if (code === DisconnectReason.loggedOut) {
@@ -54,6 +100,7 @@ async function demarrer() {
       }
       if (code === DisconnectReason.restartRequired) console.log(`[${heure()}] Appairage accepté, redémarrage de la connexion...`);
       else console.log(`[${heure()}] Connexion perdue (${code ?? "?"}), reconnexion dans 5 s...`);
+      if (!MODE_QR && !appaire() && Date.now() < lirePause().jusqua) { demarrer(); return; }
       setTimeout(demarrer, 5000);
     }
   });
