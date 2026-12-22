@@ -1,0 +1,9 @@
+{
+  "name": "code241-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot WhatsApp de commandes Code241 (tourne sur un téléphone Android avec Termux)",
+  "scripts": { "start": "node bot.js", "test": "node test.js" },
+  "dependencies": { "baileys": "7.2.4", "pino": "^9.0.0", "qrcode": "^1.5.4" }
+}

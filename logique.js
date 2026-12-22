@@ -42,6 +42,7 @@ const STATUTS = {
 export function creerBot({ config: c, store, now = () => Date.now() }) {
   const items = c.catalogue.map((it, i) => ({ ...it, n: i + 1, prix: prix(it.eur, c) }));
   let pause = false;
+  const demarre = now();
 
   const catalogue = () => {
     let out = `🎮 *${c.nomBoutique}* : cartes et recharges gaming\n`, marque = "";
@@ -126,6 +127,10 @@ export function creerBot({ config: c, store, now = () => Date.now() }) {
       case "!msg":
         if (!arg) return r("Il manque le texte. Exemple : !msg C241-0001 Ton ID est incorrect");
         return [...r("Message envoyé."), { to: cmd.chat, text: arg }];
+      case "!ping": {
+        const min = Math.round((now() - demarre) / 60000);
+        return r(`🏓 Pong ! Bot en ligne depuis ${min < 120 ? `${min} min` : `${Math.round(min / 60)} h`}${pause ? " (en pause)" : ""}.`);
+      }
       case "!pause": pause = true; return r("⏸️ Bot en pause : il ne répond plus aux clients. Tape !reprise pour le relancer.");
       case "!reprise": pause = false; return r("▶️ Bot relancé.");
       case "!stats": {
@@ -136,7 +141,7 @@ export function creerBot({ config: c, store, now = () => Date.now() }) {
           `${store.d.commandes.length - liv.length} commandes non livrées (en cours ou annulées).`);
       }
       default:
-        return r("Commandes : !liste, !paye NUM, !code NUM CODE, !refus NUM [motif], !msg NUM texte, !stats, !pause, !reprise");
+        return r("Commandes : !liste, !paye NUM, !code NUM CODE, !refus NUM [motif], !msg NUM texte, !stats, !ping, !pause, !reprise");
     }
   };
 

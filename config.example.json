@@ -1,0 +1,92 @@
+{
+  "nomBoutique": "Code241",
+  "numeroBot": "241XXXXXXXX",
+  "admins": [
+    "241XXXXXXXX"
+  ],
+  "numeroAirtel": "07X XX XX XX",
+  "numeroMoov": "06X XX XX XX",
+  "nomTitulaire": "Prénom N.",
+  "taux": 656,
+  "marge": 0.12,
+  "fraisRetrait": 0.03,
+  "fraisEnvoi": 0.02,
+  "delai": "moins de 2 h (24 h maximum, sinon tu es remboursé)",
+  "catalogue": [
+    {
+      "marque": "Free Fire",
+      "valeur": "110 diamants",
+      "eur": 1,
+      "demandeId": true
+    },
+    {
+      "marque": "Free Fire",
+      "valeur": "341 diamants",
+      "eur": 3,
+      "demandeId": true
+    },
+    {
+      "marque": "Free Fire",
+      "valeur": "572 diamants",
+      "eur": 5,
+      "demandeId": true
+    },
+    {
+      "marque": "Free Fire",
+      "valeur": "1 166 diamants",
+      "eur": 10,
+      "demandeId": true
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "10 €",
+      "eur": 10
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "15 €",
+      "eur": 15
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "25 €",
+      "eur": 25
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "50 €",
+      "eur": 50
+    },
+    {
+      "marque": "PlayStation",
+      "valeur": "10 €",
+      "eur": 10
+    },
+    {
+      "marque": "PlayStation",
+      "valeur": "20 €",
+      "eur": 20
+    },
+    {
+      "marque": "PlayStation",
+      "valeur": "50 €",
+      "eur": 50
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "10 €",
+      "eur": 10
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "25 €",
+      "eur": 25
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "50 €",
+      "eur": 50
+    }
+  ],
+  "appairage": "qr"
+}

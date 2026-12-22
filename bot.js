@@ -20,11 +20,18 @@ const heure = () => new Date().toLocaleString("fr-FR");
 // Mode d'appairage : « node bot.js qr » pour un QR code (image), sinon code à 8 caractères.
 const MODE_QR = process.argv.includes("qr") || config.appairage === "qr";
 const QR_PNG = process.env.QR_PNG || "/sdcard/Download/qr.png";
+// Sur Android (Termux), le QR est aussi enregistré en image ; sur un serveur, il s'affiche dans le terminal.
 const ecrireQR = async qr => {
   const QRCode = (await import("qrcode")).default;
-  await QRCode.toFile(QR_PNG, qr, { width: 700, margin: 4 });
-  console.log(`[${heure()}] 📷 Nouveau QR code enregistré dans ${QR_PNG} (il change toutes les 20 s environ).`);
+  console.log(await QRCode.toString(qr, { type: "terminal", small: true }));
+  if (fs.existsSync(path.dirname(QR_PNG))) {
+    await QRCode.toFile(QR_PNG, qr, { width: 700, margin: 4 });
+    console.log(`[${heure()}] 📷 QR aussi enregistré dans ${QR_PNG}.`);
+  }
+  console.log(`[${heure()}] 📷 Nouveau QR code ci-dessus (il change toutes les 20 s environ). ` +
+    `WhatsApp Business > Appareils connectés > Connecter un appareil, puis scanne-le.`);
 };
+let dejaAnnonce = false;
 
 // Pause imposée par WhatsApp (trop de codes demandés) : on la garde dans un fichier
 // pour que même une relance de start.sh ne redemande pas de code trop tôt.
@@ -91,11 +98,20 @@ async function demarrer() {
         }
       }
     }
-    if (connection === "open") { codeDemande = true; codesCeLancement = 0; fs.rmSync(fPause, { force: true }); if (MODE_QR) fs.rmSync(QR_PNG, { force: true }); console.log(`[${heure()}] ✅ Bot ${config.nomBoutique} connecté à WhatsApp.`); }
+    if (connection === "open") { codeDemande = true; codesCeLancement = 0; fs.rmSync(fPause, { force: true }); if (MODE_QR) fs.rmSync(QR_PNG, { force: true }); console.log(`[${heure()}] ✅ Bot ${config.nomBoutique} connecté à WhatsApp.`);
+      // Un message à la gérante au premier branchement après un démarrage : elle sait que le bot vit.
+      if (!dejaAnnonce) {
+        dejaAnnonce = true;
+        for (const a of config.admins) sock.sendMessage(`${chiffres(a)}@s.whatsapp.net`,
+          { text: `✅ Bot ${config.nomBoutique} démarré (${heure()}). Tape !ping à tout moment pour vérifier qu'il répond.` }).catch(() => {});
+      }
+    }
     if (connection === "close") {
       const code = lastDisconnect?.error?.output?.statusCode;
       if (code === DisconnectReason.loggedOut) {
-        console.error("❗ Session déconnectée depuis le téléphone. Supprime data/session puis relance pour un nouveau code.");
+        // On efface la session : au prochain démarrage, le bot propose un nouvel appairage.
+        fs.rmSync(path.join(dir, "data", "session"), { recursive: true, force: true });
+        console.error("❗ Le bot a été déconnecté depuis le téléphone. Session effacée : il faut le relier à nouveau (voir le guide).");
         process.exit(1);
       }
       if (code === DisconnectReason.restartRequired) console.log(`[${heure()}] Appairage accepté, redémarrage de la connexion...`);
