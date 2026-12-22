@@ -5,7 +5,7 @@
 set -euo pipefail
 SITE="https://elvireblice.github.io/code241"
 DIR="/opt/code241-bot"
-FICHIERS="bot.js logique.js package.json config.example.json"
+FICHIERS="bot.js logique.js package.json config.example.json catalogue.json"
 
 [ "$(id -u)" = 0 ] || { echo "❗ Lance ce script en root (ou avec sudo)."; exit 1; }
 demander() { local q="$1" v; read -r -p "$q " v < /dev/tty; echo "$v"; }
