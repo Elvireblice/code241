@@ -13,7 +13,11 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(dir, "config.json"), "utf8"));
 // Le catalogue (cartes et coûts) vient de catalogue.json s'il existe, pour le mettre à jour sans toucher aux réglages.
 const fCat = path.join(dir, "catalogue.json");
-if (fs.existsSync(fCat)) config.catalogue = JSON.parse(fs.readFileSync(fCat, "utf8")).catalogue;
+if (fs.existsSync(fCat)) {
+  const cat = JSON.parse(fs.readFileSync(fCat, "utf8"));
+  config.catalogue = cat.catalogue;
+  if (cat.verifs) config.verifs = cat.verifs;
+}
 fs.mkdirSync(path.join(dir, "data"), { recursive: true });
 const store = new Store(path.join(dir, "data", "commandes.json"));
 const handle = creerBot({ config, store });

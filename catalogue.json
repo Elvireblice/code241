@@ -1,14 +1,83 @@
 {
   "maj": "2026-12-22",
-  "source": "Reloadly, Xbox France (n° 16066) : remise 2 %, frais 1 USD, 1 USD = 0,934 €. « eur » = coût réel en euros.",
+  "source": "Xbox : Reloadly, Xbox France (n° 16066), remise 2 %, frais 1 USD. Google Play : Bitrefill, Google Play France, prix en USD du 22/12. 1 USD = 0,934 €. « eur » = coût réel en euros.",
   "catalogue": [
-    { "marque": "Xbox", "valeur": "5 €",  "eur": 6.05 },
-    { "marque": "Xbox", "valeur": "10 €", "eur": 11.18 },
-    { "marque": "Xbox", "valeur": "20 €", "eur": 21.42 },
-    { "marque": "Xbox", "valeur": "25 €", "eur": 26.54 },
-    { "marque": "Xbox", "valeur": "30 €", "eur": 31.66 },
-    { "marque": "Xbox", "valeur": "50 €", "eur": 52.14 },
-    { "marque": "Xbox", "valeur": "75 €", "eur": 77.74 },
-    { "marque": "Xbox", "valeur": "80 €", "eur": 82.86 }
-  ]
+    {
+      "marque": "Xbox",
+      "valeur": "5 €",
+      "eur": 6.05
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "10 €",
+      "eur": 11.18
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "20 €",
+      "eur": 21.42
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "25 €",
+      "eur": 26.54
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "30 €",
+      "eur": 31.66
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "50 €",
+      "eur": 52.14
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "75 €",
+      "eur": 77.74
+    },
+    {
+      "marque": "Xbox",
+      "valeur": "80 €",
+      "eur": 82.86
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "5 €",
+      "eur": 5.04
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "10 €",
+      "eur": 10.1
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "20 €",
+      "eur": 19.99
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "50 €",
+      "eur": 49.97
+    },
+    {
+      "marque": "Google Play",
+      "valeur": "100 €",
+      "eur": 99.94
+    }
+  ],
+  "verifs": {
+    "Xbox": {
+      "pays": "France",
+      "devise": "prix en euros",
+      "aide": "ouvre le Microsoft Store sur ta console ou ton téléphone et regarde le prix d'un jeu : s'il est en €, c'est bon. Sinon, ton pays est indiqué sur account.microsoft.com, rubrique « Vos informations »."
+    },
+    "Google Play": {
+      "pays": "France",
+      "devise": "prix en euros",
+      "aide": "ouvre le Play Store et regarde le prix d'une appli payante : s'il est en €, c'est bon. Sinon : Play Store > ta photo de profil > Paramètres > Général > Préférences du compte et de l'appareil > Pays et profils."
+    }
+  }
 }

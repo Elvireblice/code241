@@ -79,7 +79,18 @@ export function creerBot({ config: c, store, now = () => Date.now() }) {
       `📸 Puis envoie ici la *capture du reçu*. Livraison du code : ${c.delai}.` }];
   };
 
-  const choisir = (chat, phone, it) => {
+  // Cartes « région » : le client confirme d'abord que son compte est dans le bon pays.
+  const verif = it => c.verifs?.[it.marque];
+  const choisir = (chat, phone, it, regionOk = false) => {
+    const v = verif(it);
+    if (v && !regionOk) {
+      Object.assign(store.client(chat), { etape: "region", article: it.n });
+      store.save();
+      return [{ to: chat, text: `${it.marque} ${it.valeur} : ${fcfa(it.prix)}.\n\n` +
+        `⚠️ Avant de payer : c'est une carte *région ${v.pays}*. Elle marche seulement si ton compte ${it.marque} ` +
+        `est en ${v.pays} (${v.devise}).\n👉 Pour vérifier : ${v.aide}\n\n` +
+        `Réponds *OUI* si ton compte est bien en ${v.pays}, ou *NON* sinon.` }];
+    }
     if (it.demandeId) {
       Object.assign(store.client(chat), { etape: "id", article: it.n });
       store.save();
@@ -185,6 +196,18 @@ export function creerBot({ config: c, store, now = () => Date.now() }) {
       const miennes = store.d.commandes.filter(x => x.chat === chat).slice(-3);
       if (!miennes.length) return [{ to: chat, text: "Tu n'as pas encore de commande. Tape *MENU* pour voir le catalogue." }];
       return [{ to: chat, text: miennes.map(x => `${x.num} · ${x.article} · ${STATUTS[x.statut]}`).join("\n") }];
+    }
+
+    if (cl.etape === "region" && !/^(menu|0)$/.test(t)) {
+      const it = items[cl.article - 1];
+      if (/^(oui|o|ok|yes|ouais|wi)\b/.test(t)) return choisir(chat, phone, it, true);
+      if (/^(non|no|nn)\b/.test(t)) {
+        cl.etape = "libre"; store.save();
+        return [{ to: chat, text: `D'accord, alors cette carte ne marchera pas sur ton compte 😕\n` +
+          `Dis-nous dans quel pays ou quelle monnaie est ton compte : on regarde si on peut trouver la bonne carte. ` +
+          `Tape *MENU* pour revoir le catalogue.` }];
+      }
+      return [{ to: chat, text: `Réponds juste *OUI* si ton compte ${it.marque} est en ${verif(it).pays}, ou *NON* sinon.` }];
     }
 
     if (cl.etape === "id" && !/^(menu|0)$/.test(t)) {
