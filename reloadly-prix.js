@@ -33,21 +33,40 @@ async function json(url, opts) {
   return JSON.parse(t);
 }
 
-const id = process.env.RELOADLY_ID || await demander("Client ID Reloadly (Developers) : ", true);
-const secret = process.env.RELOADLY_SECRET || await demander("Client Secret Reloadly : ", true);
-const sandbox = process.argv.includes("sandbox");
-const api = sandbox ? "https://giftcards-sandbox.reloadly.com" : "https://giftcards.reloadly.com";
+// Le collage peut ajouter des caractères invisibles (^V, ESC[200~ ...) : on les retire.
+const nettoyer = v => String(v || "").replace(/\x1b\[20[01]~/g, "").replace(/\^V/g, "")
+  .replace(/[\x00-\x1f\x7f]/g, "").replace(/\s+/g, "").replace(/^["']|["']$/g, "");
+const apercu = v => v.length > 8 ? `${v.slice(0, 4)}…${v.slice(-3)} (${v.length} caractères)` : `(${v.length} caractères)`;
+
+const id = nettoyer(process.env.RELOADLY_ID || await demander("Client ID Reloadly (Developers) : ", true));
+console.log(`   reçu : ${apercu(id)}`);
+const secret = nettoyer(process.env.RELOADLY_SECRET || await demander("Client Secret Reloadly : ", true));
+console.log(`   reçu : ${apercu(secret)}`);
+console.log("   Compare le début et la fin avec la page Reloadly.");
+
+const LIVE = "https://giftcards.reloadly.com", TEST = "https://giftcards-sandbox.reloadly.com";
+const jeton = async audience => (await json("https://auth.reloadly.com/oauth/token", {
+  method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+  body: JSON.stringify({ client_id: id, client_secret: secret, grant_type: "client_credentials", audience }),
+})).access_token;
 
 console.log("\nConnexion à Reloadly…");
-let token;
+let token, api = LIVE;
 try {
-  token = (await json("https://auth.reloadly.com/oauth/token", {
-    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ client_id: id, client_secret: secret, grant_type: "client_credentials", audience: api }),
-  })).access_token;
-} catch (e) {
-  console.error("❗ Connexion refusée. Vérifie le Client ID et le Client Secret (onglet Developers, mode Live).\n", e.message);
-  process.exit(1);
+  token = await jeton(LIVE);
+  console.log("✅ Clés Live acceptées.");
+} catch (eLive) {
+  try {
+    token = await jeton(TEST); api = TEST;
+    console.log("⚠️ Ce sont des clés de TEST (Sandbox) : les prix affichés ne sont pas les vrais.\n" +
+      "   Sur Reloadly, désactive le bouton Sandbox en haut à droite, puis reprends les clés dans Developers.");
+  } catch {
+    console.error("❗ Clés refusées, en Live comme en test.\n" +
+      "   1. Sur Reloadly, bouton Sandbox désactivé, puis Developers > API Keys.\n" +
+      "   2. Copie avec l'icône de copie à côté de chaque clé, et colle ici avec un CLIC DROIT (pas Ctrl+V).\n" +
+      "   3. Vérifie que le début et la fin affichés ci-dessus correspondent.\n   Détail :", eLive.message.slice(0, 120));
+    process.exit(1);
+  }
 }
 
 const produits = await json(`${api}/countries/${PAYS}/products`, {
