@@ -8,7 +8,7 @@ const PAYS = "FR";
 const MARQUES = [
   ["Xbox", /xbox/i], ["PlayStation", /playstation|psn/i], ["Google Play", /google ?play/i],
   ["Free Fire", /free ?fire|garena/i], ["Netflix", /netflix/i], ["Spotify", /spotify/i],
-  ["Steam", /steam/i], ["Roblox", /roblox/i],
+  ["Steam", /steam/i], ["Roblox", /roblox/i], ["Apple", /apple|itunes|app ?store/i],
 ];
 // Mêmes règles de prix que le site et le bot (config.json)
 const TAUX = 656, MARGE = 0.12, RETRAIT = 0.03, ENVOI = 0.02;
@@ -71,7 +71,7 @@ try {
 
 const H = { headers: { Authorization: `Bearer ${token}`, Accept: "application/com.reloadly.giftcards-v1+json" } };
 
-// « node reloadly-prix.js monde » : cherche PlayStation, Google Play et Free Fire dans TOUS les pays.
+// « node reloadly-prix.js monde » : cherche PlayStation, Google Play, Free Fire et Apple dans TOUS les pays.
 if (process.argv.includes("monde")) {
   const tous = [];
   for (let page = 1; page <= 30; page++) {
@@ -81,7 +81,7 @@ if (process.argv.includes("monde")) {
     if (c.length < 200 || r.last) break;
   }
   console.log(`\n${tous.length} cartes au total chez Reloadly.`);
-  for (const [marque, re] of [["PlayStation", /playstation|psn/i], ["Google Play", /google ?play/i], ["Free Fire", /free ?fire|garena/i]]) {
+  for (const [marque, re] of [["PlayStation", /playstation|psn/i], ["Google Play", /google ?play/i], ["Free Fire", /free ?fire|garena/i], ["Apple", /apple|itunes|app ?store/i]]) {
     const ps = tous.filter(p => re.test(`${p.brand?.brandName || ""} ${p.productName || ""}`));
     console.log(`\n=== ${marque} : ${ps.length ? ps.length + " cartes" : "aucune"}`);
     for (const p of ps) {
