@@ -69,9 +69,32 @@ try {
   }
 }
 
-const produits = await json(`${api}/countries/${PAYS}/products`, {
-  headers: { Authorization: `Bearer ${token}`, Accept: "application/com.reloadly.giftcards-v1+json" },
-});
+const H = { headers: { Authorization: `Bearer ${token}`, Accept: "application/com.reloadly.giftcards-v1+json" } };
+
+// « node reloadly-prix.js monde » : cherche PlayStation, Google Play et Free Fire dans TOUS les pays.
+if (process.argv.includes("monde")) {
+  const tous = [];
+  for (let page = 1; page <= 30; page++) {
+    const r = await json(`${api}/products?size=200&page=${page}`, H);
+    const c = Array.isArray(r) ? r : r.content || [];
+    tous.push(...c);
+    if (c.length < 200 || r.last) break;
+  }
+  console.log(`\n${tous.length} cartes au total chez Reloadly.`);
+  for (const [marque, re] of [["PlayStation", /playstation|psn/i], ["Google Play", /google ?play/i], ["Free Fire", /free ?fire|garena/i]]) {
+    const ps = tous.filter(p => re.test(`${p.brand?.brandName || ""} ${p.productName || ""}`));
+    console.log(`\n=== ${marque} : ${ps.length ? ps.length + " cartes" : "aucune"}`);
+    for (const p of ps) {
+      const vals = p.denominationType === "FIXED" ? (p.fixedRecipientDenominations || []).slice(0, 8).join(", ")
+        : `${p.minRecipientDenomination} à ${p.maxRecipientDenomination}`;
+      console.log(`  ${p.productName} (n° ${p.productId}, pays ${p.country?.isoName || "?"}) · ${vals} ${p.recipientCurrencyCode} · remise ${p.discountPercentage || 0} %`);
+    }
+  }
+  console.log("\n✅ Lecture terminée. Aucun achat n'a été fait.");
+  process.exit(0);
+}
+
+const produits = await json(`${api}/countries/${PAYS}/products`, H);
 const liste = Array.isArray(produits) ? produits : produits.content || [];
 
 let tauxVersEur = 1;
